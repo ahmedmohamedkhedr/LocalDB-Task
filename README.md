@@ -20,6 +20,7 @@ An offline-first Android application that allows users to input personal informa
 | Navigation             | Navigation Compose 2.8.3        |
 | Async / Reactive       | Kotlin Coroutines + Flow        |
 | Annotation Processing  | KSP 2.0.21-1.0.28               |
+| Testing                | JUnit 4 + Mockito 5.11 + Coroutines Test |
 | Build System           | Gradle (Kotlin DSL) + Version Catalog |
 | Min SDK                | 24 (Android 7.0)                |
 | Target / Compile SDK   | 36 (Android 15)                 |
@@ -57,6 +58,16 @@ com.khedr.task/
         ├── Color.kt
         ├── Theme.kt
         └── Type.kt
+
+# Test sources (app/src/test/)
+com.khedr.task/
+├── data/repository/
+│   └── UserRepositoryTest.kt               # Repository delegation tests
+└── ui/screens/
+    ├── userform/
+    │   └── UserFormViewModelTest.kt         # Validation, save, state management tests
+    └── userlist/
+        └── UserListViewModelTest.kt         # Flow emission and data mapping tests
 ```
 
 ## Architecture Overview
@@ -111,6 +122,37 @@ User Action → ViewModel → Repository → Room DAO → SQLite
 
 ```bash
 ./gradlew assembleDebug
+```
+
+## Testing
+
+The project includes **20 unit tests** using **JUnit 4**, **Mockito-Kotlin**, and **Coroutines Test**.
+
+### Test Dependencies
+
+| Library                    | Purpose                                      |
+|----------------------------|----------------------------------------------|
+| `mockito-core` 5.11.0     | Mocking framework                            |
+| `mockito-kotlin` 5.3.1    | Kotlin-friendly Mockito extensions           |
+| `kotlinx-coroutines-test`  | `runTest`, `UnconfinedTestDispatcher`        |
+| `arch-core-testing`       | Architecture components test utilities       |
+
+### Test Coverage
+
+| Test Class                  | Tests | What It Covers                                                |
+|-----------------------------|-------|---------------------------------------------------------------|
+| `UserRepositoryTest`        | 3     | DAO delegation for insert and getAll, empty list scenario     |
+| `UserFormViewModelTest`     | 14    | Field updates, validation (blank fields, invalid/boundary age), successful save & form reset, event consumption |
+| `UserListViewModelTest`     | 3     | Flow emission from repository, empty list, field correctness  |
+
+### Running Tests
+
+```bash
+# Run all unit tests
+./gradlew test
+
+# Run a specific test class
+./gradlew test --tests "com.khedr.task.ui.screens.userform.UserFormViewModelTest"
 ```
 
 ## String Resources
