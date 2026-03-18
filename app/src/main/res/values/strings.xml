@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Task</string>
+    <string name="user_saved_successfully">User saved successfully</string>
+    <string name="add_user">Add User</string>
+    <string name="name">Name</string>
+    <string name="age">Age</string>
+    <string name="job_title">Job Title</string>
+    <string name="gender">Gender</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="save">Save</string>
+    <string name="view_all_users">View All Users</string>
+    <string name="all_users">All Users</string>
+    <string name="back">Back</string>
+    <string name="no_users_yet">No users yet.</string>
+    <string name="all_fields_are_required">All fields are required</string>
+    <string name="enter_a_valid_age">Enter a valid age</string>
+</resources>
